@@ -231,6 +231,47 @@
 @media (max-width: 991px) {
   .lof-disc { font-size: 11px; }
 }
+ .estimation-notice { background: #f3f3f3; border-top: 4px solid #f00000; padding: 48px 0; }
+ .estimation-notice h2 { color: #b00000; font-size: clamp(28px, 3.5vw, 44px); line-height: 1.15; margin-bottom: 24px; }
+ .estimation-notice p { color: #343434; font-size: 18px; line-height: 1.75; margin-bottom: 20px; }
+ .estimation-notice .estimation-warning { color: #940000; background: #fff; border-left: 4px solid #f00000; padding: 20px 24px; margin-bottom: 0; }
+ .mobile-brand, .mobile-menu-brand { display: none; }
+ @media (max-width: 991.98px) {
+   body.menu-open { overflow: hidden; }
+   .mobile-brand { display: inline-block; padding: 18px 20px; }
+   .mobile-brand img { width: 110px; height: auto; }
+   .sidemenu button { background: transparent; border: 0; color: #b00000; font-size: 28px; padding: 10px; }
+   .side-info { width: 100%; height: 100vh; height: 100dvh; padding: 28px 24px; background: #f7f7f5; color: #222; right: 0; transform: translateX(100%); visibility: hidden; transition: transform .35s ease, visibility .35s; overscroll-behavior: contain; }
+   .side-info.info-open { transform: translateX(0); visibility: visible; }
+   .mobile-menu-brand { display: block; margin-bottom: 48px; }
+   .mobile-menu-brand img { width: 125px; height: auto; }
+   .side-info-close { position: absolute; right: 24px; top: 28px; color: #b00000; font-size: 32px; padding: 8px; }
+   .side-info .mean-container .mean-bar, .side-info .mean-container .mean-bar * { box-sizing: border-box; }
+   .side-info .mean-nav ul li a { color: #222; font-size: clamp(25px, 6vw, 40px); line-height: 1.2; font-weight: 700; text-transform: none; padding: 18px 0; border-color: #ddd; transition: color .2s, transform .2s; }
+   .side-info .mean-nav ul li a:hover, .side-info .mean-nav ul li a:focus-visible { color: #b00000; transform: translateX(8px); }
+   .side-info .mean-nav ul li:first-child { display: none; }
+   .side-info-content { opacity: 0; transform: translateY(16px); transition: opacity .3s ease, transform .3s ease; }
+   .info-open .side-info-content { opacity: 1; transform: translateY(0); }
+   .offcanvas-overlay { position: fixed; }
+ }
+ @media (prefers-reduced-motion: reduce) {
+   .side-info, .side-info-content, .side-info .mean-nav ul li a { transition: none; }
+ }
+ .hero-slider .swiper-slide { height: auto; }
+ .hero-banner { display: flex; align-items: center; background: #fff; }
+ .hero-banner a { display: block; width: 100%; }
+ .hero-banner img { display: block; width: 100%; height: auto; }
+ .hero-timer { position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: rgba(0, 0, 0, .15); z-index: 2; pointer-events: none; }
+ .hero-timer::after { content: ''; display: block; height: 100%; background: #ff003b; transform: scaleX(0); transform-origin: left; }
+ .swiper-slide-active .hero-timer::after { animation: hero-countdown 5s linear forwards; }
+ .hero-slider:hover .hero-timer::after { animation-play-state: paused; }
+ .hero-next { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); z-index: 10; width: 48px; height: 48px; border: 2px solid #fff; border-radius: 50%; background: #b00000; color: #fff; font-size: 32px; line-height: 1; box-shadow: 0 2px 12px rgba(0, 0, 0, .25); cursor: pointer; }
+ .hero-next:hover { background: #800000; }
+ .hero-next:focus-visible { outline: 3px solid #222; outline-offset: 3px; }
+ @keyframes hero-countdown { to { transform: scaleX(1); } }
+ @media (prefers-reduced-motion: reduce) {
+   .swiper-slide-active .hero-timer::after { animation: none; }
+ }
  </style>
 
 </head>
@@ -261,8 +302,9 @@
                     <!--<div class="col-xl-8 col-lg-8 col-md-4 col-sm-4">-->
                     <div>
                         <div class="sidemenu sidemenu-1 d-lg-none d-md-block">
-                            <a class="open" href="#"><i class="fal fa-bars"></i></a>
+                            <button type="button" aria-label="Abrir menu" aria-controls="mobile-navigation" aria-expanded="false"><i class="fal fa-bars" aria-hidden="true"></i></button>
                         </div>
+                        <a class="mobile-brand" href="index.html" aria-label="LOF - Inicio"><img src="./assets/img/logo/logolof.svg" alt="LOF"></a>
                         <div class="main-menu">
                             <nav id="mobile-menu">
                                 <ul>
@@ -299,9 +341,10 @@
     <!-- header area end -->
 
     <div class="fix">
-        <div class="side-info">
-            <button class="side-info-close"><i class="fal fa-times"></i></button>
+        <div class="side-info" id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Menu de navegacion" aria-hidden="true" inert>
+            <button class="side-info-close" type="button" aria-label="Cerrar menu"><i class="fal fa-times" aria-hidden="true"></i></button>
             <div class="side-info-content">
+                <a class="mobile-menu-brand" href="index.html" aria-label="LOF - Inicio"><img src="./assets/img/logo/logolof.svg" alt="LOF"></a>
                 <div class="mobile-menu"></div>
                 <div class="contact-infos mb-30">
                 </div>
@@ -311,7 +354,7 @@
     <div class="offcanvas-overlay"></div>
 
       <!-- slider start -->
-      <div class="slider-active2 swiper-container">
+      <div class="hero-slider swiper-container" role="region" aria-label="Propuestas de franquicias LOF">
         <div class="swiper-wrapper">
             <div class="swiper-slide slider-item bgclr3 pb-200" style="height: auto;">
                 <div class="shapes_3">
@@ -373,9 +416,20 @@
                         </div>
                     </div>
                 </div>
+                <div class="hero-timer" aria-hidden="true"></div>
+            </div>
+            <div class="swiper-slide hero-banner">
+                <a href="#contact" aria-label="Sos optico: transforma tu optica con LOF. Conoce nuestro modelo de franquicias">
+                    <picture>
+                        <source media="(max-width: 767px)" srcset="./img/banner-web-optico-mobile.png">
+                        <img src="./img/banner-web-optico.png" alt="¿Sos óptico? Transformá tu óptica con LOF. Renová tu negocio y formá parte de una red de franquicias con experiencia, identidad y acompañamiento." width="1920" height="628" onload="if (this.closest('.hero-slider').swiper) this.closest('.hero-slider').swiper.updateAutoHeight();">
+                    </picture>
+                </a>
+                <div class="hero-timer" aria-hidden="true"></div>
             </div>
         </div>
         <!-- Add Pagination -->
+        <button class="hero-next" type="button" aria-label="Siguiente diapositiva">&#8250;</button>
       </div>
     <!-- slider end -->
 
@@ -495,14 +549,18 @@
                             </div>
                         </div>
                 </div>
-                <div class="col-12">
-                    <div class="lof-disc lof-disc--clear">
-                        <span class="lof-disc-title">* Metodología y alcance de la estimación</span>
-                        Cifra expresada en dólares, estimada a partir de los reportes de facturación promedio de franquiciados LOF en operación, ponderada según la zona y las características del local (superficie, ubicación, flujo de tránsito y mix de productos). <strong>No representa una garantía de ingresos ni una proyección de resultados.</strong> La facturación real de cada local varía según ubicación, monto invertido, precios, demanda, competencia, cobertura de obras sociales y la gestión del franquiciado, por lo que puede ser superior o inferior. <strong>El rendimiento pasado no es típico ni indicativo de ganancias futuras.</strong>
-                    </div>
                 </div>
             </div>
-            </div></div></div>
+            </div></div>
+
+    <section class="estimation-notice" aria-labelledby="estimation-title">
+        <div class="container">
+            <h2 id="estimation-title"><span aria-hidden="true">&#9432;</span> * Metodología y alcance de la estimación</h2>
+            <p>Cifra expresada en dólares, estimada a partir de los reportes de facturación promedio de franquiciados LOF en operación, ponderada según la zona y las características del local (superficie, ubicación, flujo de tránsito y mix de productos).</p>
+            <p>La facturación real de cada local varía según ubicación, monto invertido, precios, demanda, competencia, cobertura de obras sociales y la gestión del franquiciado, por lo que puede ser superior o inferior.</p>
+            <p class="estimation-warning"><strong>No representa una garantía de ingresos ni una proyección de resultados. El rendimiento pasado no es típico ni indicativo de ganancias futuras.</strong></p>
+        </div>
+    </section>
 
     <a name="about"></a>
 
@@ -712,13 +770,11 @@ experiencia de compra. </p> -->
                         <div style="position: relative; width: 100%; max-width: 360px; margin: 0 auto; aspect-ratio: 9 / 16; background: #000; border-radius: 20px; overflow: hidden;">
                             <iframe src="https://drive.google.com/file/d/11pA8kGcCQsc6rxQeAJszGlQdOyx-TPqF/preview" title="Testimonio de franquiciado LOF - Video 1" loading="lazy" allow="fullscreen" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"></iframe>
                         </div>
-                        <p class="text-center mt-20"><a href="https://drive.google.com/file/d/11pA8kGcCQsc6rxQeAJszGlQdOyx-TPqF/view" target="_blank" rel="noopener noreferrer">Ver video en Google Drive</a></p>
                     </div>
                     <div class="col-md-5 col-lg-4 mb-30">
                         <div style="position: relative; width: 100%; max-width: 360px; margin: 0 auto; aspect-ratio: 9 / 16; background: #000; border-radius: 20px; overflow: hidden;">
                             <iframe src="https://drive.google.com/file/d/1SKw42NPZzE00Zqt8D8pSnUAduu34BYmR/preview" title="Testimonio de franquiciado LOF - Video 2" loading="lazy" allow="fullscreen" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"></iframe>
                         </div>
-                        <p class="text-center mt-20"><a href="https://drive.google.com/file/d/1SKw42NPZzE00Zqt8D8pSnUAduu34BYmR/view" target="_blank" rel="noopener noreferrer">Ver video en Google Drive</a></p>
                     </div>
                 </div>
             </div>

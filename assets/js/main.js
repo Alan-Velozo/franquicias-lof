@@ -5,18 +5,44 @@
 // meanmenu
 $('#mobile-menu').meanmenu({
 	meanMenuContainer: '.mobile-menu',
-	meanScreenWidth: "992"
+	meanScreenWidth: "991"
 });
 
 $('.sidemenu').on('click', function () {
+	$('.side-info').removeAttr('inert').attr('aria-hidden', 'false');
+	$('.sidemenu button').attr('aria-expanded', 'true');
+	$('body').addClass('menu-open');
 	$('.side-info').addClass('info-open');
 	$('.offcanvas-overlay').addClass('overlay-open');
+	$('.side-info-close').trigger('focus');
 })
 
-$('.side-info-close,.offcanvas-overlay').on('click', function () {
+function closeMobileMenu() {
 	$('.side-info').removeClass('info-open');
 	$('.offcanvas-overlay').removeClass('overlay-open');
-})
+	$('body').removeClass('menu-open');
+	$('.sidemenu button').attr('aria-expanded', 'false').trigger('focus');
+	$('.side-info').attr('aria-hidden', 'true').attr('inert', '');
+}
+$('.side-info-close,.offcanvas-overlay').on('click', closeMobileMenu);
+$('.side-info').on('click', 'a', closeMobileMenu);
+$(document).on('keydown', function (event) {
+	if (!$('.side-info').hasClass('info-open')) return;
+	if (event.key === 'Escape') closeMobileMenu();
+	if (event.key === 'Tab') {
+		var controls = $('.side-info').find('button:visible, a:visible');
+		var first = controls.first()[0];
+		var last = controls.last()[0];
+		if (event.shiftKey && document.activeElement === first) {
+			event.preventDefault(); last.focus();
+		} else if (!event.shiftKey && document.activeElement === last) {
+			event.preventDefault(); first.focus();
+		}
+	}
+});
+$(window).on('resize', function () {
+	if (window.innerWidth >= 992 && $('.side-info').hasClass('info-open')) closeMobileMenu();
+});
 //Data-Background Js
 	$("[data-background").each(function () {
 	$(this).css("background-image", "url( " + $(this).attr("data-background") + "  )");
@@ -82,6 +108,22 @@ var swiper = new Swiper('.slider-active', {
 	  
 	},
 	
+  });
+
+  new Swiper('.hero-slider', {
+	slidesPerView: 1,
+	autoHeight: true,
+	spaceBetween: 0,
+	loop: true,
+	speed: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500,
+	autoplay: {
+		delay: 5000,
+		disableOnInteraction: false,
+		pauseOnMouseEnter: true,
+	},
+	navigation: {
+		nextEl: '.hero-next',
+	},
   });
 
   //price filter active
